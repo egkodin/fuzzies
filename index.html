@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fuzzies — пушистые 3D-герои</title>
+  <meta name="description" content="Знакомьтесь с Персиком, Плюшей, Киви и Кубиком. Поверните пушистых героев Fuzzies и рассмотрите их со всех сторон.">
+  <link rel="icon" href="img/mark.svg">
+  <link rel="stylesheet" href="site.css">
+  <script defer src="model.js"></script>
+  <script defer src="site.js"></script>
+</head>
+<body>
+  <svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="rotate" viewBox="0 0 24 24"><path d="M8 16C4 15.3 1.5 13.8 1.5 11.6C1.5 8.6 6 6.5 12 6.5S22.5 8.6 22.5 11.6C22.5 14.2 18.5 16 13 16.3M16 13l-3.5 3.3L16 20"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M2 12h20m-8-8 8 8-8 8"/></symbol>
+  </svg>
+  <noscript><style>.lead,#controls,nav,.heading p,.card .circle{display:none}.card{pointer-events:none}</style></noscript>
+  <main>
+    <section class="hero peach" id="home" aria-label="Герои Fuzzies">
+      <header>
+        <a class="brand" href="#home" aria-label="Fuzzies, в начало"><img src="img/mark.svg" width="70" height="65" alt=""></a>
+        <nav id="links" aria-label="Разделы сайта">
+          <a href="#about">О проекте</a>
+          <a href="#controls">Управление</a>
+        </nav>
+        <a class="button pack" href="#collection">Все герои <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+        <button class="menu" hidden aria-label="Меню" aria-expanded="false" aria-controls="links"><span></span><span></span></button>
+      </header>
+      <div class="scene">
+        <div class="intro">
+          <h1><img src="img/type.svg" width="679" height="153" alt="Fuzzies"><sup aria-hidden="true">™</sup></h1>
+          <noscript><p>Чтобы вращать героев, включите JavaScript.</p></noscript>
+          <p class="lead">Четыре пушистых героя.<br>Поверните их мышью или пальцем.</p>
+          <button class="button dark single" hidden><span>Крутануть</span> <svg aria-hidden="true"><use href="#rotate"/></svg></button>
+        </div>
+        <div class="stage">
+          <div class="shadow"></div><!-- taste-skill-ignore: тень персонажа на полу -->
+          <div class="character">
+            <img class="fur" src="img/face0.webp" width="900" height="900" draggable="false" alt="Персик, пушистая оранжевая звезда">
+            <canvas hidden tabindex="0" role="group" aria-describedby="hint" aria-label="Персик, модель в 3D"></canvas>
+          </div>
+          <svg class="rays" viewBox="0 0 84 78" aria-hidden="true"><path d="M9 35Q8 19 14 4C16 0 22 1 21 6L11 36Q9 40 9 35M32 46Q43 27 61 14C67 10 71 16 66 20L35 48Q31 51 32 46M45 69Q61 60 79 58C84 58 85 64 79 65L46 72Q41 73 45 69"/></svg>
+          <div class="caption">
+            <span aria-live="polite" aria-atomic="true">Персик</span>
+            <svg viewBox="0 0 116 74" aria-hidden="true"><path d="M3 64C48 70 78 39 61 30C39 20 31 79 109 9M91 11Q101 11 111 6Q109 13 109 25"/></svg>
+          </div>
+        </div>
+      </div>
+      <div class="switcher" hidden role="group" aria-label="Выбор героя">
+        <div class="steps">
+          <button class="circle prev" aria-label="Предыдущий герой"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+          <button class="circle next" aria-label="Следующий герой"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+          <div class="count" aria-hidden="true"><span>01</span><i></i>04</div><!-- taste-skill-ignore: позиция в карусели -->
+        </div>
+        <div class="picker">
+          <button class="peach" aria-pressed="true" aria-label="Персик"><img src="img/mini0.webp" width="180" height="180" alt=""></button>
+          <button class="plum" aria-pressed="false" aria-label="Плюша"><img src="img/mini1.webp" width="180" height="180" alt=""></button>
+          <button class="lime" aria-pressed="false" aria-label="Киви"><img src="img/mini2.webp" width="180" height="180" alt=""></button>
+          <button class="blue" aria-pressed="false" aria-label="Кубик"><img src="img/mini3.webp" width="180" height="180" alt=""></button>
+        </div>
+      </div>
+    </section>
+    <section class="collection" id="collection" aria-labelledby="gallery-title">
+      <div class="heading">
+        <h2 id="gallery-title">Коллекция</h2>
+        <p>Нажмите на героя, чтобы<br>рассмотреть его поближе.</p>
+      </div>
+      <div class="gallery">
+        <a class="card peach" href="#home" aria-label="Выбрать героя «Персик»">
+          <img src="img/face0.webp" loading="lazy" width="900" height="900" alt="Персик, пушистая оранжевая звезда">
+          <span>Персик</span><span class="circle"><svg aria-hidden="true"><use href="#arrow"/></svg></span>
+        </a>
+        <a class="card plum" href="#home" aria-label="Выбрать героя «Плюша»">
+          <img src="img/face1.webp" loading="lazy" width="900" height="900" alt="Плюша, лиловый шар с длинными ушами">
+          <span>Плюша</span><span class="circle"><svg aria-hidden="true"><use href="#arrow"/></svg></span>
+        </a>
+        <a class="card lime" href="#home" aria-label="Выбрать героя «Киви»">
+          <img src="img/face2.webp" loading="lazy" width="900" height="900" alt="Киви, салатовый цветок с семью лепестками">
+          <span>Киви</span><span class="circle"><svg aria-hidden="true"><use href="#arrow"/></svg></span>
+        </a>
+        <a class="card blue" href="#home" aria-label="Выбрать героя «Кубик»">
+          <img src="img/face3.webp" loading="lazy" width="900" height="900" alt="Кубик, ярко-синий квадратный кот">
+          <span>Кубик</span><span class="circle"><svg aria-hidden="true"><use href="#arrow"/></svg></span>
+        </a>
+      </div>
+    </section>
+    <div class="info">
+      <section id="about">
+        <h2>О проекте</h2>
+        <div><p>Сначала был Персик. Мы хотели узнать, сколько нужно ворсинок, чтобы у звезды появился характер. Оказалось, всё решает взгляд.</p>
+        <p>Потом у Персика появились друзья. Плюшу легко узнать по длинным ушам, Киви — по семи лепесткам. А Кубик похож на кота, который уснул в коробке и запомнил её форму.</p></div>
+      </section>
+      <section id="controls">
+        <h2>Управление</h2>
+        <div><p id="hint">Потяните героя в сторону, чтобы повернуть, или вверх и вниз, чтобы наклонить. Коснитесь его один раз, чтобы вернуть в исходное положение.</p>
+        <p>С клавиатуры выберите героя клавишей Tab и вращайте его стрелками. Нажмите пробел, чтобы вернуть его лицом к себе.</p>
+        <a class="button" href="#home">К героям <svg aria-hidden="true"><use href="#arrow"/></svg></a></div>
+      </section>
+    </div>
+  </main>
+  <footer>
+    <img src="img/type.svg" width="679" height="153" alt="Fuzzies">
+    <div class="peek" aria-hidden="true"><img src="img/face0.webp" loading="lazy" alt=""><img src="img/face1.webp" loading="lazy" alt=""><img src="img/face2.webp" loading="lazy" alt=""><img src="img/face3.webp" loading="lazy" alt=""></div>
+    <a class="circle" href="#home" aria-label="В начало страницы"><svg aria-hidden="true"><use href="#arrow"/></svg></a>
+  </footer>
+</body>
+</html>
